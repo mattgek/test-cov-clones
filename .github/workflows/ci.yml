@@ -29,7 +29,7 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
-      id-token: write # required for upload kj
+      id-token: write # required for upload k
       contents: read # required for upload
     steps:
       - uses: actions/checkout@v4
