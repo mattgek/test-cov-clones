@@ -1,4 +1,4 @@
-import { identity, range, pick, unique, retry } from "../src/utils.js";
+import { identity, range, pick, unique, retry, sleep} from "../src/utils.js";
 
 describe("utils", () => {
   test("identity", () => {
@@ -32,9 +32,9 @@ describe("utils", () => {
     expect(attempts).toBe(2);
   });
 
-  test("sleep", () => {
+  test("sleep", async () => {
     const start = Date.now();
-    sleep(100);
+    await sleep(100);
     const end = Date.now();
     expect(end - start).toBeGreaterThanOrEqual(100);
   });
