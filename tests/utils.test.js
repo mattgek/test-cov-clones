@@ -1,41 +1,42 @@
-import { identity, range, pick, unique, retry, sleep} from "../src/utils.js";
+import { identity, range, pick, unique, retry, sleep } from "../src/utils.js"
 
 describe("utils", () => {
   test("identity", () => {
-    expect(identity(7)).toBe(7);
-  });
+    expect(identity(7)).toBe(7)
+  })
 
   test("range", () => {
-    expect(range(1, 3)).toEqual([1, 2, 3]);
-  });
+    expect(range(1, 3)).toEqual([1, 2, 3])
+  })
 
   test("pick", () => {
-    expect(pick({ a: 1, b: 2, c: 3 }, ["a", "c"])).toEqual({ a: 1, c: 3 });
-  });
+    expect(pick({ a: 1, b: 2, c: 3 }, ["a", "c"])).toEqual({ a: 1, c: 3 })
+  })
 
   test("unique", () => {
-    expect(unique([1, 2, 2, 3])).toEqual([1, 2, 3]);
-  });
+    expect(unique([1, 2, 2, 3])).toEqual([1, 2, 3])
+  })
 
   test("retry succeeds", () => {
-    expect(retry(() => 42, 2)).toBe(42);
-  });
+    expect(retry(() => 42, 2)).toBe(42)
+  })
 
   test("retry rethrows last error", () => {
-    let attempts = 0;
+    let attempts = 0
     expect(() =>
       retry(() => {
-        attempts += 1;
-        throw new Error("boom");
+        attempts += 1
+        throw new Error("boom")
       }, 2),
-    ).toThrow("boom");
-    expect(attempts).toBe(2);
-  });
+    ).toThrow("boom")
+    expect(attempts).toBe(2)
+  })
 
   test("sleep", async () => {
-    const start = Date.now();
-    await sleep(100);
-    const end = Date.now();
-    expect(end - start).toBeGreaterThanOrEqual(100);
-  });
-});
+    const start = Date.now()
+    await sleep(100)
+    // again
+    const end = Date.now()
+    expect(end - start).toBeGreaterThanOrEqual(100)
+  })
+})
